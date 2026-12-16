@@ -19,6 +19,9 @@ Everything below was executed on 2026-12-16, Windows 11, Python 3.11.9, in a fre
 - Real runs completed: facility split and state holdout, seed 42, 1,000 bootstrap draws. Artifacts and hashes: `results/cms_2026-12-16/`; tables: `docs/RESULTS_CMS.md`.
 - The first attempt with the code exactly as supplied would have failed on the real file (`OP_18b` vs `OP-18b`); that defect is fixed and tested.
 
+## Clean-clone reproduction
+- Fresh `git clone` of commit `16e4c76`, fresh venv from `requirements-lock.txt` plus Streamlit and coverage: 43 tests passed; demo CLI produced 300 facilities split 180 / 60 / 60.
+
 ## Dashboard
 - Headless interaction (Streamlit AppTest) on both the synthetic runs and the real CMS run: no exceptions across all measure and cohort-dimension combinations, threshold control and no-model run.
 - `streamlit run dashboard.py` started on 127.0.0.1; `/_stcore/health` and `/` both returned HTTP 200. No screenshot was taken; no human visual review of layout has been done.
