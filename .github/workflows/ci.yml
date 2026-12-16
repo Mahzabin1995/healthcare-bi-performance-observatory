@@ -1,0 +1,28 @@
+name: BI research companion tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: python -m pip install -r requirements-dashboard.txt coverage ruff bandit
+      - run: ruff check bi_lab dashboard.py --select E9,F,B
+      - run: bandit -q -r bi_lab dashboard.py
+      - run: coverage run --source=bi_lab -m unittest discover -s tests -v
+      - run: coverage report -m --fail-under=80
+      - run: python -m compileall -q bi_lab dashboard.py tests
+      - run: python -m bi_lab demo --out data/demo
+      - run: python -m bi_lab run --general data/demo/general.csv --timely data/demo/timely.csv --hrrp data/demo/hrrp.csv --kind synthetic_demo --release DEMO-ONLY --out runs/demo --quick --boot 20
+      - run: python -m bi_lab extras --adoption data/demo/adoption.csv --payer data/demo/payer.csv --kind synthetic_demo --out runs/extras
+      - run: python -m bi_lab render --run runs/demo --out /tmp/demo_results.md

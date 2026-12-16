@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Cite the original article separately. The author order below follows the printed masthead; the article's citation box instead names Maham Saeed only. Confirm authoritative DOI metadata with the publisher before release."
+title: "Healthcare BI Performance Observatory: companion implementation"
+type: software
+authors:
+  - name: "Companion implementation contributors (see genuine repository history)"
+preferred-citation:
+  type: article
+  title: "Data-driven healthcare: the role of business intelligence tools in optimizing clinical and operational performance"
+  authors:
+    - family-names: Rahman
+      given-names: Mahzabin Binte
+    - family-names: Saeed
+      given-names: Maham
+    - family-names: Lama
+      given-names: Kami Yangzen
+    - family-names: Roy
+      given-names: Keya Karabi
+  journal: "The American Journal of Applied Sciences"
+  year: 2025
+  volume: 7
+  issue: 8
+  start: 50
+  end: 73
+  doi: 10.37547/tajas/Volume07Issue08-06

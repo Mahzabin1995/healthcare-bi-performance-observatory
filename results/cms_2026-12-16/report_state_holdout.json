@@ -1,0 +1,223 @@
+{
+  "data_kind": "cms_public_snapshot",
+  "declared_release": "CMS PDC portal released 2026-11-12 (general modified 2026-10-26; timely modified 2026-10-19; HRRP FY2026 modified 2026-01-26); retrieved 2026-12-16T04:15Z",
+  "source_urls": {
+    "general": "https://data.cms.gov/provider-data/dataset/xubh-q36u",
+    "timely": "https://data.cms.gov/provider-data/dataset/yv7e-xc69",
+    "hrrp": "https://data.cms.gov/provider-data/dataset/9n3s-kdb3"
+  },
+  "data_audit": {
+    "registry_input_rows": 5435,
+    "registry_facilities": 5435,
+    "registry_exact_duplicates_removed": 0,
+    "timely": {
+      "input_rows": 161313,
+      "selected_rows": 9310,
+      "exact_duplicates_removed": 0,
+      "periods": [
+        {
+          "measure_id": "OP-18b",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31"
+        },
+        {
+          "measure_id": "OP-22",
+          "start_date": "2024-01-01",
+          "end_date": "2024-12-31"
+        }
+      ],
+      "numeric_footnote_rows": 174
+    },
+    "hrrp": {
+      "input_rows": 18330,
+      "selected_rows": 18330,
+      "exact_duplicates_removed": 0,
+      "periods": [
+        {
+          "measure_id": "READM-30-HIP-KNEE-HRRP",
+          "start_date": "2021-07-01",
+          "end_date": "2024-06-30"
+        },
+        {
+          "measure_id": "READM-30-CABG-HRRP",
+          "start_date": "2021-07-01",
+          "end_date": "2024-06-30"
+        },
+        {
+          "measure_id": "READM-30-AMI-HRRP",
+          "start_date": "2021-07-01",
+          "end_date": "2024-06-30"
+        },
+        {
+          "measure_id": "READM-30-COPD-HRRP",
+          "start_date": "2021-07-01",
+          "end_date": "2024-06-30"
+        },
+        {
+          "measure_id": "READM-30-PN-HRRP",
+          "start_date": "2021-07-01",
+          "end_date": "2024-06-30"
+        },
+        {
+          "measure_id": "READM-30-HF-HRRP",
+          "start_date": "2021-07-01",
+          "end_date": "2024-06-30"
+        }
+      ],
+      "numeric_footnote_rows": 377
+    },
+    "unmatched_fact_rows_excluded": 222,
+    "matched_fact_rows": 27418,
+    "unavailable_facts": 7891,
+    "missing_sample_counts": 11337,
+    "source_hashes": {
+      "general": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
+      "timely": "473241c09b40010baa4b734d0b8bed540d2c275491368da5d08be4f19a019b92",
+      "hrrp": "7e7915dd2751a1e59ac46dbc9194fb781e820962a04d47c31344ea2bb30c91f6"
+    }
+  },
+  "measures": {
+    "OP-18b": {
+      "unit": "minutes",
+      "label": "Median ED arrival-to-departure, specified discharged population",
+      "max": null
+    },
+    "OP-22": {
+      "unit": "percent",
+      "label": "Left ED without being seen",
+      "max": 100
+    },
+    "READM-30-AMI-HRRP": {
+      "unit": "ratio",
+      "label": "AMI excess readmission ratio",
+      "max": null
+    },
+    "READM-30-HF-HRRP": {
+      "unit": "ratio",
+      "label": "HF excess readmission ratio",
+      "max": null
+    },
+    "READM-30-PN-HRRP": {
+      "unit": "ratio",
+      "label": "PN excess readmission ratio",
+      "max": null
+    },
+    "READM-30-COPD-HRRP": {
+      "unit": "ratio",
+      "label": "COPD excess readmission ratio",
+      "max": null
+    },
+    "READM-30-CABG-HRRP": {
+      "unit": "ratio",
+      "label": "CABG excess readmission ratio",
+      "max": null
+    },
+    "READM-30-HIP-KNEE-HRRP": {
+      "unit": "ratio",
+      "label": "HIP-KNEE excess readmission ratio",
+      "max": null
+    }
+  },
+  "benchmark": {
+    "task": "Cross-sectional OP-18b facility median estimation; not future or patient-level prediction",
+    "observed_target_facilities": 4077,
+    "split_mode": "state",
+    "split": {
+      "train": {
+        "facilities": 2313,
+        "states": 31
+      },
+      "validation": {
+        "facilities": 944,
+        "states": 11
+      },
+      "test": {
+        "facilities": 820,
+        "states": 11
+      }
+    },
+    "features": [
+      "state",
+      "ownership_group",
+      "hospital_type",
+      "emergency_services"
+    ],
+    "selected_model": "hist_gb",
+    "selection_rule": "Minimum validation MAE",
+    "validation_metrics": {
+      "median": {
+        "mae_minutes": 36.29872881355932,
+        "rmse_minutes": 45.41090644029046,
+        "r2": -0.0016540541533573982
+      },
+      "ridge": {
+        "mae_minutes": 30.17392801155146,
+        "rmse_minutes": 38.75580425705445,
+        "r2": 0.27042336190049154
+      },
+      "rf": {
+        "mae_minutes": 34.304755812471186,
+        "rmse_minutes": 43.314543624281505,
+        "r2": 0.08869259926842366
+      },
+      "hist_gb": {
+        "mae_minutes": 29.958697427081468,
+        "rmse_minutes": 38.82483299119157,
+        "r2": 0.26782212046533493
+      }
+    },
+    "test_metrics": {
+      "median": {
+        "mae_minutes": 41.329268292682926,
+        "rmse_minutes": 51.8315282147186,
+        "r2": -0.0006899413769199114
+      },
+      "ridge": {
+        "mae_minutes": 33.27349461244926,
+        "rmse_minutes": 43.08360757268547,
+        "r2": 0.30859004293298564
+      },
+      "rf": {
+        "mae_minutes": 35.28760481285184,
+        "rmse_minutes": 45.644613845299105,
+        "r2": 0.2239484311346891
+      },
+      "hist_gb": {
+        "mae_minutes": 33.35600272569297,
+        "rmse_minutes": 43.26957530865639,
+        "r2": 0.3026083039234333
+      }
+    },
+    "selected_vs_median": {
+      "mean_mae_difference": -7.973265566989959,
+      "ci_low": -9.603569175903893,
+      "ci_high": -6.344101181876346,
+      "bootstrap": 2000,
+      "note": "Negative = selected model has lower held-out MAE than the median baseline. Facility bootstrap; geographic clustering ignored."
+    },
+    "unseen_test_states": [
+      "AZ",
+      "CA",
+      "CT",
+      "DE",
+      "HI",
+      "KS",
+      "MS",
+      "NM",
+      "OK",
+      "SD",
+      "WA"
+    ],
+    "warning": "Structural metadata and target are from a declared snapshot, with possible temporal mismatch. No causal adjustment or operational recommendation."
+  },
+  "seed": 42,
+  "quick": false,
+  "warnings": [
+    "Dataset files and release identifier are supplied by user; equal release provenance is not automatically verified.",
+    "Registry availability is not denominator eligibility; missing or suppressed CMS values are never zero.",
+    "All KPIs aggregate facility metrics without patient weights; means of medians are not pooled patient medians.",
+    "HRRP ratios are condition-specific predicted/expected ratios, not raw readmission percentages.",
+    "Government vs private association is not BI adoption or a causal contrast; reporting and case mix differ.",
+    "For clinical decisions, hospital ratings, individual triage, staffing or policy allocation, this software is not validated."
+  ]
+}
